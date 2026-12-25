@@ -1,20 +1,20 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "versionCode": 4,
+  "versionName": "1.0.3",
   "publishedAt": "2026-12-25",
-  "apkSize": 26230446,
-  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
-  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.2",
+  "apkSize": 26263214,
+  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
+  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.3",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
-    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk"
   ],
   "notes": [
-    "修复通知栏出现两条重复通知的问题：重构 Media3 统一通知提供器，Android 16/17 默认启用「官方实况(单卡)」模式，通知栏仅保留 1 张实况卡片；并在设置中提供「官方实况(单卡) / 媒体卡片(单卡) / 双卡模式」自由切换",
-    "升级实况胶囊智能分段完整歌词引擎：超过 7 字的长歌词自动按标点与语段随播放进度无缝翻页，告别「…」截断",
-    "新增通用状态栏/超级岛歌词协议（FLAG_ALWAYS_SHOW_TICKER），兼容魅族、ColorOS 及小米澎湃 OS 词岛/双侧歌词模块"
+    "新增 QQ 音乐官方直连登录（和网易云一样免自建后端）：选中 QQ 音乐即可直接弹出登录页，支持 QQ 账号/手机快捷登录、微信扫码登录、QQ 官方二维码扫码与 Cookie 导入",
+    "登录 QQ 音乐后自动同步个人昵称头像、「我喜欢」、自建歌单与收藏歌单，直连官方 CgiGetVkey 获取 FLAC 无损 / 320k / 标准音质播放流与双语同步歌词",
+    "同步后的 QQ 音乐歌单与专辑自动接入 Apple Music 级封面主色调智能取色引擎与单通知官方实况歌词胶囊"
   ]
 }

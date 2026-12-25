@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/sonata-music/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk"><strong>⚡ 国内高速下载 (v1.0.2)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk"><strong>⚡ 国内高速下载 (v1.0.3)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/sonata-music/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -40,7 +40,7 @@
 - **GPU 硬件级 iOS 26 Liquid Glass 与 120Hz 零掉帧**：Android 13+ 采用 AGSL `RuntimeShader` 光学折射 + 离屏渲染缓存 + 零重排滚动信号；页面滑动时底部迷你播放器与五标签悬浮玻璃栏自动形变为三胶囊，原生 120Hz 锁帧不掉帧。
 - **五大音乐源自由切换（选中哪个用哪个）**：
   - **网易云音乐**：内置官方网页直登、官方二维码扫码登录与 Cookie 导入，零外部后端即可同步个人歌单、红心歌曲与每日推荐；
-  - **QQ音乐**：实时检索、高清封面、同步歌词与自定义 API 接口；
+  - **QQ音乐**：和网易云一样支持零后端直连登录（QQ/微信网页直登、官方 QQ 扫码登录、Cookie 导入），自动同步「我喜欢」、自建与收藏歌单、双语歌词及无损/高音质播放流；
   - **汽水音乐**：支持自定义 API 及抖音/汽水音乐分享链接一键解析直播；
   - **飞牛音乐**：原生接入 Subsonic / Navidrome 与 fnOS 私有云 WebDAV 无损曲库；
   - **网盘音乐**：接入 AList / OpenList、通用 WebDAV 与阿里云盘，无损 FLAC/ALAC 直播。
@@ -52,12 +52,12 @@
 
 官网与软件内置更新均支持**多节点自动测速 + 4 线程分片高速下载**，国内用户推荐优先使用下方高速加速线路：
 
-- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk)**
-- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk)**
-- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk)**
-- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk)**
-- **[香港加速线路](https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk)**
-- **[GitHub 官方直链 (sonata-music-v1.0.2.apk)](https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.2)
+- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk)**
+- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk)**
+- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk)**
+- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk)**
+- **[香港加速线路](https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk)**
+- **[GitHub 官方直链 (sonata-music-v1.0.3.apk)](https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.3)
 
 > 本仓库为**闭源发布仓库**，仅托管官方网站、版本清单与正式编译安装包，不含应用源码。
 
