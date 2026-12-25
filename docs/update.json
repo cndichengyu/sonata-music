@@ -1,20 +1,20 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "publishedAt": "2026-12-24",
-  "apkSize": 26214062,
-  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk",
-  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.1",
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "publishedAt": "2026-12-25",
+  "apkSize": 26230446,
+  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
+  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.2",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk",
-    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.2/sonata-music-v1.0.2.apk"
   ],
   "notes": [
-    "新增 Apple Music 级封面主色调智能取色引擎：歌单详情页、全屏播放器、播放按钮强调色与实况通知均实时根据专辑/歌单真实封面图自动取色并平滑渐变",
-    "优化边缘加权与色相簇聚算法，自动过滤纯白/死黑干扰，确保任意网易云、QQ、汽水、飞牛与网盘封面都能还原高对比度通透氛围背景",
-    "原生支持 Android 16/17 官方 Live Updates 实况进度卡片与状态栏实时歌词胶囊、五大音乐源单选切换及 LRCLIB 免费自动歌词"
+    "修复通知栏出现两条重复通知的问题：重构 Media3 统一通知提供器，Android 16/17 默认启用「官方实况(单卡)」模式，通知栏仅保留 1 张实况卡片；并在设置中提供「官方实况(单卡) / 媒体卡片(单卡) / 双卡模式」自由切换",
+    "升级实况胶囊智能分段完整歌词引擎：超过 7 字的长歌词自动按标点与语段随播放进度无缝翻页，告别「…」截断",
+    "新增通用状态栏/超级岛歌词协议（FLAG_ALWAYS_SHOW_TICKER），兼容魅族、ColorOS 及小米澎湃 OS 词岛/双侧歌词模块"
   ]
 }
