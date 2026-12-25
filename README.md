@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/sonata-music/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk"><strong>⚡ 国内高速下载 (v1.0.0)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk"><strong>⚡ 国内高速下载 (v1.0.1)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/sonata-music/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -52,12 +52,12 @@
 
 官网与软件内置更新均支持**多节点自动测速 + 4 线程分片高速下载**，国内用户推荐优先使用下方高速加速线路：
 
-- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk)**
-- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk)**
-- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk)**
-- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk)**
-- **[香港加速线路](https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk)**
-- **[GitHub 官方直链 (sonata-music-v1.0.0.apk)](https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.0)
+- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk)**
+- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk)**
+- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk)**
+- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk)**
+- **[香港加速线路](https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk)**
+- **[GitHub 官方直链 (sonata-music-v1.0.1.apk)](https://github.com/cndichengyu/sonata-music/releases/download/v1.0.1/sonata-music-v1.0.1.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.1)
 
 > 本仓库为**闭源发布仓库**，仅托管官方网站、版本清单与正式编译安装包，不含应用源码。
 
