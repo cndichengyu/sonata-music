@@ -1,20 +1,20 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
+  "versionCode": 5,
+  "versionName": "1.0.4",
   "publishedAt": "2026-12-25",
-  "apkSize": 26263214,
-  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
-  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.3",
+  "apkSize": 26279598,
+  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
+  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.4",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk",
-    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.3/sonata-music-v1.0.3.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk"
   ],
   "notes": [
-    "新增 QQ 音乐官方直连登录（和网易云一样免自建后端）：选中 QQ 音乐即可直接弹出登录页，支持 QQ 账号/手机快捷登录、微信扫码登录、QQ 官方二维码扫码与 Cookie 导入",
-    "登录 QQ 音乐后自动同步个人昵称头像、「我喜欢」、自建歌单与收藏歌单，直连官方 CgiGetVkey 获取 FLAC 无损 / 320k / 标准音质播放流与双语同步歌词",
-    "同步后的 QQ 音乐歌单与专辑自动接入 Apple Music 级封面主色调智能取色引擎与单通知官方实况歌词胶囊"
+    "新增汽水音乐官方直连登录（和网易云、QQ音乐一样免自建后端）：支持抖音 / 汽水音乐 App 官方扫码登录（支持一键保存二维码到相册）、网页直登与 Cookie / sessionid 导入",
+    "接入汽水音乐个人歌单与收藏歌单同步、官方实时发现推荐流（无需登录也能一键同步精选歌单）、公开关键词实时搜歌，以及官方音频流与同步歌词解析",
+    "升级汽水分享链接直导引擎：除单曲外现支持粘贴汽水歌单分享链接直接导入整张歌单，并自动适配封面取色引擎；优化音源配置页返回手势体验"
   ]
 }
