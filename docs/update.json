@@ -1,0 +1,22 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "publishedAt": "2026-12-24",
+  "apkSize": 26214058,
+  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk",
+  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.0",
+  "mirrors": [
+    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk"
+  ],
+  "notes": [
+    "首个正式版发布：Android 端 1:1 复刻 Apple Music (iOS 26) 视觉交互、GPU 硬件级 Liquid Glass 液态玻璃折射与 120Hz 零掉帧弹簧动效",
+    "五大音乐源自由切换（选中哪个用哪个）：网易云音乐官方网页/二维码直连登录、QQ音乐、汽水音乐（含分享链接直导）、飞牛音乐（Subsonic / fnOS WebDAV）、网盘音乐（AList / OpenList / WebDAV / 阿里云盘）",
+    "免费开源自动歌词匹配引擎：无歌词曲目自动检索 LRCLIB 与网易云公开词库并本地缓存，支持滚动高斯模糊实时歌词与手动「换歌词」",
+    "原生接入 Android 16/17 官方 Live Updates 实况通知（ProgressStyle 状态栏实况歌词胶囊与实时进度条）与 Media3 锁屏播控",
+    "支持自定义相册头像、内置多节点并发测速 + 4 线程分片高速应用内更新，以及「请开发者喝杯咖啡」赞赏支持"
+  ]
+}

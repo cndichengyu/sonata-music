@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音乐 · Sonata Music — 把无损与液态玻璃，装进每一段旋律</title>
+  <meta name="description" content="音乐 Sonata Music：Android 端 1:1 复刻 Apple Music (iOS 26)。GPU 硬件级 Liquid Glass 液态玻璃与 120Hz 零掉帧、网易云直连登录 / QQ音乐 / 汽水音乐 / 飞牛音乐 / 网盘音乐五大音源自由切换、LRCLIB 免费自动歌词、Android 16/17 官方 Live Updates 实况播放胶囊。" />
+  <meta name="theme-color" content="#0A0A0E" />
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg" />
+  <style>
+    :root {
+      --bg: #FAFAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F2F2F7;
+      --stage: #09090D;
+      --stage-2: #12121A;
+      --stage-card: rgba(255, 255, 255, 0.055);
+      --stage-line: rgba(255, 255, 255, 0.10);
+      --ink: #111116;
+      --ink-2: #555560;
+      --ink-3: #868694;
+      --line: rgba(17, 17, 22, 0.09);
+      --line-strong: rgba(17, 17, 22, 0.16);
+      --red: #FA233B;
+      --red-2: #FF5E7E;
+      --red-deep: #D70F30;
+      --amber: #FF9F1C;
+      --blue: #007AFF;
+      --green: #07C160;
+      --alipay: #1677FF;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; border: none; background: none; color: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 26px;
+    }
+
+    /* ==================== 1. Liquid Glass Top Bar ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.78);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .topbar-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      box-shadow: 0 4px 12px rgba(250, 35, 59, 0.35);
+    }
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.56);
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .nav a { transition: color 0.18s; }
+    .nav a:hover { color: #fff; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-coffee {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 159, 28, 0.16);
+      border: 1px solid rgba(255, 159, 28, 0.36);
+      color: #FFD08A;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-coffee:hover { background: rgba(255, 159, 28, 0.26); transform: translateY(-1px); }
+    .nav-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 17px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--red-2), var(--red));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(250, 35, 59, 0.36);
+      transition: transform 0.18s, filter 0.18s;
+    }
+    .nav-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* ==================== 2. Studio Concert Hero ==================== */
+    .hero {
+      position: relative;
+      background: var(--stage);
+      color: #fff;
+      padding: 64px 0 88px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -20% -10% auto -10%;
+      height: 680px;
+      background:
+        radial-gradient(620px 440px at 72% 32%, rgba(250, 35, 59, 0.32), transparent 68%),
+        radial-gradient(520px 380px at 18% 24%, rgba(255, 120, 70, 0.16), transparent 70%),
+        radial-gradient(480px 360px at 84% 76%, rgba(88, 86, 214, 0.20), transparent 72%);
+      pointer-events: none;
+      filter: blur(18px);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .live-pill-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 22px;
+    }
+    .live-dot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .live-lyric-ticker {
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      min-width: 140px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero h1 .grad-text {
+      background: linear-gradient(120deg, #FFFFFF 12%, #FF8DA1 58%, #FFB76B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    /* Download CTA + Mirror Picker */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FF536F 0%, #FA233B 55%, #D91133 100%);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(250, 35, 59, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(250, 35, 59, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .mirror-box {
+      position: relative;
+      display: inline-flex;
+    }
+    .mirror-btn {
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.18s;
+    }
+    .mirror-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .mirror-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 248px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(22, 22, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(20px);
+      z-index: 60;
+    }
+    .mirror-box.open .mirror-menu { display: block; }
+    .mirror-head {
+      padding: 6px 10px 8px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.48);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 6px;
+    }
+    .mirror-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 11px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      transition: background 0.15s;
+    }
+    .mirror-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .mirror-item.active {
+      background: rgba(250, 35, 59, 0.22);
+      color: #fff;
+      font-weight: 600;
+    }
+    .mirror-item em {
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #4ADE80;
+    }
+    .mirror-status {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.54);
+      margin-bottom: 24px;
+    }
+
+    /* Interactive Lossless Waveform Strip */
+    .lossless-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(18px);
+      max-width: 520px;
+    }
+    .synth-play {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s;
+    }
+    .synth-play:hover { transform: scale(1.06); }
+    .lossless-meta { flex: 1; min-width: 0; }
+    .lossless-meta strong {
+      display: block;
+      font-size: 13.5px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lossless-meta span {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.58);
+    }
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 26px;
+    }
+    .wave-bars i {
+      display: block;
+      width: 3px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #FF7088, #FA233B);
+      height: 8px;
+      transition: height 0.2s;
+    }
+    .lossless-strip.playing .wave-bars i {
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .wave-bars i:nth-child(2) { animation-delay: 0.12s; height: 18px; }
+    .wave-bars i:nth-child(3) { animation-delay: 0.24s; height: 24px; }
+    .wave-bars i:nth-child(4) { animation-delay: 0.08s; height: 14px; }
+    .wave-bars i:nth-child(5) { animation-delay: 0.31s; height: 22px; }
+    .wave-bars i:nth-child(6) { animation-delay: 0.19s; height: 12px; }
+    .wave-bars i:nth-child(7) { animation-delay: 0.37s; height: 20px; }
+    .wave-bars i:nth-child(8) { animation-delay: 0.05s; height: 10px; }
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.32); }
+      100% { transform: scaleY(1.05); }
+    }
+
+    /* Right Hero: Rotating Vinyl LP + Real Phone Frame */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 0;
+    }
+    .vinyl-disc {
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #FA233B 0 38px, #121216 39px 43px, #181820 44px 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+      animation: vinylSpin 14s linear infinite;
+      pointer-events: none;
+    }
+    .vinyl-disc::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 6px);
+    }
+    .vinyl-disc::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 30deg, transparent 0deg 65deg, rgba(255, 255, 255, 0.14) 85deg, transparent 110deg 245deg, rgba(255, 255, 255, 0.09) 265deg, transparent 295deg 360deg);
+    }
+    @keyframes vinylSpin {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+    .phone-frame {
+      position: relative;
+      z-index: 3;
+      width: 292px;
+      padding: 10px;
+      border-radius: 44px;
+      background: linear-gradient(155deg, #32323D, #13131A 60%, #262632);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phone-frame:hover { transform: translateY(-4px) scale(1.012); }
+    .phone-frame img {
+      width: 100%;
+      border-radius: 34px;
+      aspect-ratio: 9 / 20;
+      object-fit: cover;
+      background: #0d0d12;
+      transition: opacity 0.2s ease;
+    }
+    .hero-screen-switcher {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .hero-screen-tab {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: all 0.18s;
+    }
+    .hero-screen-tab.active, .hero-screen-tab:hover {
+      background: #fff;
+      color: var(--ink);
+      border-color: #fff;
+    }
+
+    /* Metrics Bar */
+    .metrics-bar {
+      background: #101016;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 24px 0;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(250, 35, 59, 0.45);
+    }
+    .metric strong {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .metric span {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    /* ==================== 3. Five Music Sources Interactive Deck ==================== */
+    .section {
+      padding: 92px 0;
+    }
+    .section-dark {
+      background: var(--stage);
+      color: #fff;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .sec-desc {
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 660px;
+      margin-bottom: 36px;
+    }
+    .section-dark .sec-desc { color: rgba(255, 255, 255, 0.68); }
+
+    .source-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .src-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+    .src-pill i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .src-pill:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .src-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      box-shadow: 0 10px 26px rgba(17, 17, 22, 0.16);
+    }
+    .source-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 20px 60px rgba(17, 17, 22, 0.06);
+    }
+    .src-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .source-card h3 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .source-card p {
+      font-size: 15px;
+      color: var(--ink-2);
+      margin-bottom: 20px;
+      line-height: 1.75;
+    }
+    .src-bullets {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .src-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .src-bullets li::before {
+      content: "✓";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(250, 35, 59, 0.12);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .src-shot-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .src-shot {
+      width: 244px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 6px solid #16161D;
+      box-shadow: 0 24px 55px rgba(17, 17, 22, 0.22);
+      cursor: zoom-in;
+    }
+
+    /* ==================== 4. Obsidian Mastering Stage (Interactive Track List) ==================== */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .track-list {
+      display: grid;
+      gap: 12px;
+    }
+    .track-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      transition: all 0.22s;
+    }
+    .track-row:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .track-row.active {
+      background: linear-gradient(135deg, rgba(250, 35, 59, 0.22), rgba(255, 159, 28, 0.09));
+      border-color: rgba(250, 35, 59, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .track-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      flex-shrink: 0;
+    }
+    .track-row.active .track-num {
+      background: var(--red);
+      color: #fff;
+    }
+    .track-body strong {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .track-body span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .stage-phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .stage-caption {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.62);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    /* ==================== 5. Filmstrip Screenshot Gallery ==================== */
+    .gallery-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      transition: all 0.18s;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .strip-arrows {
+      display: inline-flex;
+      gap: 6px;
+      margin-left: 6px;
+    }
+    .arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      transition: all 0.18s;
+    }
+    .arrow-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .filmstrip {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 8px 4px 20px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .filmstrip::-webkit-scrollbar { display: none; }
+    .shot-item {
+      flex: 0 0 226px;
+      scroll-snap-align: start;
+      text-align: left;
+      transition: transform 0.22s;
+    }
+    .shot-item.hidden { display: none; }
+    .shot-item:hover { transform: translateY(-4px); }
+    .shot-shell {
+      border-radius: 26px;
+      overflow: hidden;
+      border: 5px solid #15151C;
+      background: #101015;
+      box-shadow: 0 18px 40px rgba(17, 17, 22, 0.14);
+      margin-bottom: 10px;
+    }
+    .shot-shell img {
+      width: 100%;
+      aspect-ratio: 9 / 20;
+      object-fit: cover;
+    }
+    .shot-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .shot-label strong { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .shot-label span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(250, 35, 59, 0.10);
+      color: var(--red);
+    }
+
+    /* ==================== 6. Release & Coffee Support Dual Showcase ==================== */
+    .release-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 18px 50px rgba(17, 17, 22, 0.05);
+      margin-bottom: 40px;
+    }
+    .release-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+    .rel-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rel-ver {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .rel-meta {
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .release-notes {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .release-notes li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+    .release-notes li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+    .release-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.18s;
+    }
+    .btn-outline:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Coffee Support Spotlight */
+    .coffee-stage {
+      position: relative;
+      border-radius: 32px;
+      padding: 48px 40px;
+      background:
+        radial-gradient(540px 360px at 14% 12%, rgba(250, 35, 59, 0.30), transparent 68%),
+        radial-gradient(500px 360px at 88% 85%, rgba(255, 159, 28, 0.28), transparent 68%),
+        linear-gradient(145deg, #13121A 0%, #1C161D 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .coffee-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .coffee-head h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .coffee-head p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .cup-tiers {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .cup-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .cup-btn.active, .cup-btn:hover {
+      background: linear-gradient(135deg, var(--red-2), var(--red));
+      border-color: transparent;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(250, 35, 59, 0.35);
+    }
+    .cup-cheer {
+      text-align: center;
+      font-size: 14px;
+      color: #FFD08A;
+      font-weight: 600;
+      margin-bottom: 26px;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 310px));
+      justify-content: center;
+      gap: 24px;
+    }
+    .qr-card {
+      border-radius: 26px;
+      padding: 24px 22px 20px;
+      text-align: center;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.36);
+      transition: transform 0.24s;
+    }
+    .qr-card:hover { transform: translateY(-4px); }
+    .qr-card.wechat { background: linear-gradient(160deg, #07C160, #049449); }
+    .qr-card.alipay { background: linear-gradient(160deg, #1677FF, #0C58CE); }
+    .qr-card-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.20);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .qr-img-box {
+      width: 212px;
+      height: 212px;
+      margin: 0 auto 14px;
+      padding: 10px;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+    }
+    .qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .qr-card small {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 10px;
+    }
+    .qr-dl-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      transition: background 0.18s;
+    }
+    .qr-dl-link:hover { background: rgba(255, 255, 255, 0.30); }
+
+    /* ==================== 7. Footer & Apple Suite Links ==================== */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 36px 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-right .muted { color: var(--ink-3); font-weight: 600; }
+    .footer-right a:hover { color: var(--red); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 6, 10, 0.88);
+      backdrop-filter: blur(18px);
+      padding: 28px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .lb-inner img {
+      max-height: 80vh;
+      width: auto;
+      border-radius: 26px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+    .lb-cap { color: #fff; font-size: 14px; font-weight: 600; }
+    .lb-btn {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lb-close { top: 22px; right: 24px; }
+    .lb-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 940px) {
+      .nav { display: none; }
+      .hero-grid, .source-card, .stage-grid { grid-template-columns: 1fr; }
+      .vinyl-disc { width: 250px; height: 250px; right: -10px; opacity: 0.7; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .qr-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+      .coffee-stage { padding: 34px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#" class="brand">
+        <img src="images/icon.svg" alt="音乐 Sonata Music" />
+        <span>音乐 · Sonata Music</span>
+        <span class="brand-ver" id="navVer">v1.0.0</span>
+      </a>
+      <nav class="nav">
+        <a href="#sources">五大音乐源</a>
+        <a href="#stage">黑胶视听与实况</a>
+        <a href="#gallery">实机画廊</a>
+        <a href="#download">版本下载</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#coffee" class="nav-coffee">☕ 请喝咖啡</a>
+        <a href="#download" class="nav-dl js-dl-primary">⚡ 立即下载</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Studio Concert Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="live-pill-demo" title="Android 16/17 官方 Live Updates 实况状态栏胶囊预览">
+          <span class="live-dot-badge">♫ 实况歌词</span>
+          <span class="live-lyric-ticker" id="heroLiveTicker">天青色等烟雨 而我在等你</span>
+        </div>
+
+        <h1>
+          把无损与液态玻璃，<br />
+          <span class="grad-text">装进每一段旋律。</span>
+        </h1>
+
+        <p class="hero-sub">
+          Android 端 1:1 复刻 Apple Music (iOS 26)。硬件级 AGSL 液态玻璃与 120Hz 零掉帧动效，支持网易云直连登录、QQ音乐、汽水音乐、飞牛音乐与网盘音乐自由切换，内置开源免费自动歌词与 Android 16/17 官方实况胶囊。
+        </p>
+
+        <div class="cta-row">
+          <a href="https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk" class="btn-primary js-dl-primary">
+            <span>⚡</span>
+            <span id="heroDlText">免费高速下载 v1.0.0</span>
+          </a>
+
+          <div class="mirror-box" id="mirrorBox">
+            <button type="button" class="mirror-btn" id="mirrorToggle" aria-expanded="false">
+              <span id="mirrorBtnLabel">高速线路 1</span>
+              <span>▾</span>
+            </button>
+            <div class="mirror-menu" role="menu">
+              <div class="mirror-head" id="mirrorHead">国内加速线路自动测速 · 25.0 MB</div>
+              <div id="mirrorItems"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mirror-status" id="mirrorStatus">正在自动测速优选国内最快下载线路 · Android 8.0–17 · 闭源纯净无广告</p>
+
+        <!-- Interactive Lossless Preview Bar -->
+        <div class="lossless-strip" id="losslessStrip">
+          <button type="button" class="synth-play" id="synthPlayBtn" aria-label="试听律动和弦">▶</button>
+          <div class="lossless-meta">
+            <strong>24-bit / 192 kHz Hi-Res Lossless · ALAC / FLAC</strong>
+            <span id="synthStatus">点击感受无损泛音律动 · GPU 120Hz 零掉帧声波</span>
+          </div>
+          <div class="wave-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-visual">
+          <div class="vinyl-disc" aria-hidden="true"></div>
+          <div class="phone-frame" id="heroPhone">
+            <img id="heroPhoneImg" src="images/home_light.png" alt="音乐 Sonata Music 主页" />
+          </div>
+        </div>
+        <div class="hero-screen-switcher" id="heroScreenTabs">
+          <button type="button" class="hero-screen-tab active" data-src="images/home_light.png" data-cap="主页 · iOS 26 液态玻璃">主页</button>
+          <button type="button" class="hero-screen-tab" data-src="images/now_playing_cover.png" data-cap="全屏封面氛围播放器">全屏播控</button>
+          <button type="button" class="hero-screen-tab" data-src="images/now_playing_lyrics.png" data-cap="GPU 高斯模糊同步歌词">模糊歌词</button>
+          <button type="button" class="hero-screen-tab" data-src="images/live_updates_shade.png" data-cap="Android 16/17 官方实况通知">官方实况</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics -->
+  <div class="metrics-bar">
+    <div class="wrap metrics-grid">
+      <div class="metric">
+        <strong>5 大音源</strong>
+        <span>网易云 / QQ / 汽水 / 飞牛 / 网盘单选即用</span>
+      </div>
+      <div class="metric">
+        <strong>120Hz · 0 掉帧</strong>
+        <span>GPU AGSL 液态玻璃折射 · 零重排滚动信号</span>
+      </div>
+      <div class="metric">
+        <strong>Android 16+ 实况</strong>
+        <span>官方 ProgressStyle 实况胶囊 + Media3 锁屏</span>
+      </div>
+      <div class="metric">
+        <strong>LRCLIB 免费词库</strong>
+        <span>缺词自动匹配与本地缓存 · 支持手动换歌词</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Five Music Sources Deck -->
+  <section class="section" id="sources">
+    <div class="wrap">
+      <div class="eyebrow">Multi-Source Engine · 选中哪个用哪个</div>
+      <h2 class="sec-title">五大音乐源，一颗液态玻璃胶囊自由切换。</h2>
+      <p class="sec-desc">主页不堆砌繁杂入口，右上角悬浮玻璃胶囊随心切换单一活跃音源；需要时也可在设置中一键开启多源聚合与本机无损扫描。</p>
+
+      <div class="source-pills" id="sourcePills">
+        <button type="button" class="src-pill active" data-src-id="netease"><i style="background:#EC4141"></i>网易云音乐</button>
+        <button type="button" class="src-pill" data-src-id="qq"><i style="background:#16A34A"></i>QQ音乐</button>
+        <button type="button" class="src-pill" data-src-id="qishui"><i style="background:#06B6D4"></i>汽水音乐</button>
+        <button type="button" class="src-pill" data-src-id="feiniu"><i style="background:#2563EB"></i>飞牛音乐</button>
+        <button type="button" class="src-pill" data-src-id="cloud"><i style="background:#6366F1"></i>网盘音乐</button>
+      </div>
+
+      <div class="source-card" id="sourceCard">
+        <div>
+          <span class="src-badge" id="srcBadge" style="background:rgba(236,65,65,0.12);color:#EC4141;">直连官方接口 · 零外部后端</span>
+          <h3 id="srcTitle">网易云音乐 · 选中直接登录账号</h3>
+          <p id="srcDesc">无需自建任何中转服务器。内置官方手机网页直登、实时官方二维码扫码与 Cookie 导入，登录即自动同步个人头像、我喜欢的音乐、每日推荐与全部自建歌单。</p>
+          <ul class="src-bullets" id="srcBullets">
+            <li>支持手机官方网页直登与官方 App 扫码双模式</li>
+            <li>实时拉取红心歌单、日推歌曲、在线搜索与双语歌词</li>
+            <li>可选自定义 NeteaseCloudMusicApi 服务地址解锁更多音质</li>
+          </ul>
+        </div>
+        <div class="src-shot-wrap">
+          <div class="src-shot" id="srcShotBox">
+            <img id="srcShotImg" src="images/netease_qr.png" alt="网易云官方扫码登录" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Obsidian Mastering Stage -->
+  <section class="section section-dark" id="stage">
+    <div class="wrap">
+      <div class="eyebrow">Mastering Stage · 极致细节打磨</div>
+      <h2 class="sec-title">不仅复刻外表，更把底层渲染与官方 API 做到满格。</h2>
+      <p class="sec-desc">点击下方特性轨道，实时预览真机效果。</p>
+
+      <div class="stage-grid">
+        <div class="track-list" id="trackList">
+          <button type="button" class="track-row active" data-img="images/live_updates_shade.png" data-cap="Android 16/17 官方 Live Updates 实况进度卡片 + Media3 锁屏播控">
+            <span class="track-num">01</span>
+            <div class="track-body">
+              <strong>Android 16/17 官方 Live Updates 实况播放</strong>
+              <span>原生接入 POST_PROMOTED_NOTIFICATIONS、Notification.ProgressStyle 与 setShortCriticalText：状态栏顶部胶囊实时滚动当前同步歌词，下拉呈现红线进度条与上一首/暂停/下一首控制，同时联动 Media3 锁屏大封面播控。</span>
+            </div>
+          </button>
+
+          <button type="button" class="track-row" data-img="images/home_collapsed.png" data-cap="GPU 硬件级 AGSL 液态玻璃折射 · 滚动自动形变三胶囊">
+            <span class="track-num">02</span>
+            <div class="track-body">
+              <strong>GPU 硬件级 iOS 26 Liquid Glass · 120Hz 零掉帧</strong>
+              <span>采用离屏缓存 + AGSL 光学折射着色器与纯绘制阶段滚动信号（零滚动重组），实测 Missed Vsync = 0；向下浏览时底部迷你播放器与五标签玻璃栏弹簧形变为单行三胶囊。</span>
+            </div>
+          </button>
+
+          <button type="button" class="track-row" data-img="images/now_playing_lyrics.png" data-cap="LRCLIB 免费开源自动词库 · 滚动高斯模糊实时歌词 + 手动换词">
+            <span class="track-num">03</span>
+            <div class="track-body">
+              <strong>LRCLIB 免费开源自动歌词 + 高斯模糊全屏歌词</strong>
+              <span>网盘、飞牛 NAS 或本地歌曲缺少歌词时，自动检索开源 LRCLIB 与网易云公开词库，自动净化逐字标签并写入本地缓存；支持点句跳转、Apple Music Sing 人声调节与「换歌词」。</span>
+            </div>
+          </button>
+
+          <button type="button" class="track-row" data-img="images/source_popover.png" data-cap="单选清爽音源浮层 · 自定义相册头像与多款渐变底色">
+            <span class="track-num">04</span>
+            <div class="track-body">
+              <strong>清爽单选浮层、自定义头像与完整无损生态</strong>
+              <span>右上角单一液态玻璃胶囊随时切换音源，拒绝杂乱标签栏；支持相册裁剪自定义头像、封面取色全屏歌单、AirPlay 输出设备切换、无损 ALAC/FLAC 徽标详情与本机无损扫描。</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="stage-phone-col">
+          <div class="phone-frame" id="stagePhone">
+            <img id="stagePhoneImg" src="images/live_updates_shade.png" alt="Android 16/17 官方实况通知" />
+          </div>
+          <div class="stage-caption" id="stagePhoneCap">Android 16/17 官方 Live Updates 实况进度卡片 + Media3 锁屏播控</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Real-Device Screenshot Filmstrip -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="gallery-top">
+        <div>
+          <div class="eyebrow">Real Device Captures · 全量实机直出</div>
+          <h2 class="sec-title" style="margin-bottom:0;">每一帧，都是真机实拍。</h2>
+        </div>
+        <div class="gallery-controls" id="galleryFilters">
+          <button type="button" class="filter-pill active" data-filter="all">全部画面</button>
+          <button type="button" class="filter-pill" data-filter="player">播控与实况</button>
+          <button type="button" class="filter-pill" data-filter="sources">多音源与登录</button>
+          <button type="button" class="filter-pill" data-filter="ui">液态玻璃界面</button>
+          <span class="strip-arrows">
+            <button type="button" class="arrow-btn" id="stripLeft" aria-label="向左滚动">‹</button>
+            <button type="button" class="arrow-btn" id="stripRight" aria-label="向右滚动">›</button>
+          </span>
+        </div>
+      </div>
+      <div class="filmstrip" id="filmstrip"></div>
+    </div>
+  </section>
+
+  <!-- 6. Release Download + Coffee Support -->
+  <section class="section" id="download" style="padding-top:20px;">
+    <div class="wrap">
+      <div class="release-card">
+        <div class="release-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">Closed-Source Official Release · 内置 4 线程加速更新</div>
+            <div class="rel-badges">
+              <span class="rel-ver" id="relVer">v1.0.0</span>
+              <span class="rel-meta" id="relDate">正式版 · 2026-12-24</span>
+              <span class="rel-meta">·</span>
+              <span class="rel-meta" id="relSize">25.0 MB</span>
+              <span class="rel-meta">· Android 8.0 – 17</span>
+            </div>
+          </div>
+          <a href="https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn-outline" id="releasesLink">查看 GitHub Releases ↗</a>
+        </div>
+
+        <ul class="release-notes" id="releaseNotes">
+          <li>首个正式版发布：Android 端 1:1 复刻 Apple Music (iOS 26) 界面、硬件级 Liquid Glass 液态玻璃折射与 120Hz 零掉帧弹簧动效</li>
+          <li>五大音乐源单选即用：网易云官方网页/扫码直连登录、QQ音乐、汽水音乐（分享链接直导）、飞牛音乐（Subsonic / fnOS WebDAV）、网盘音乐（AList / OpenList / WebDAV / 阿里云盘）</li>
+          <li>内置开源免费自动歌词检索（LRCLIB + 网易云公开词库缓存）与全屏高斯模糊同步歌词</li>
+          <li>原生接入 Android 16/17 官方 Live Updates 实况通知（ProgressStyle 状态栏实况歌词胶囊）与 Media3 锁屏播控</li>
+          <li>支持自定义相册头像、内置多节点并发测速 + 4 线程分片高速应用内更新</li>
+        </ul>
+
+        <div class="release-actions">
+          <a href="https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk" class="btn-primary js-dl-primary">
+            <span>⚡</span>
+            <span id="bottomDlText">使用「高速线路 1」下载 v1.0.0</span>
+          </a>
+          <a href="https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk" class="btn-outline">GitHub 官方直链</a>
+        </div>
+      </div>
+
+      <!-- Coffee Support Section -->
+      <div class="coffee-stage" id="coffee">
+        <div class="coffee-head">
+          <div class="eyebrow" style="color:#FFD08A;justify-content:center;">Support Independent Dev · 每一杯都化作更丝滑的代码</div>
+          <h2>听爽了？请开发者喝杯咖啡 ☕</h2>
+          <p>完全免费、零广告、无 VIP 拦截弹窗、无隐私追踪。从 AGSL 液态玻璃到五大音源直连与 Android 16 官方实况歌词，都是独立开发熬夜打磨的心血。喜欢的话，欢迎随心请喝一杯咖啡支持持续更新！</p>
+        </div>
+
+        <div class="cup-tiers" id="cupTiers">
+          <button type="button" class="cup-btn" data-cheer="☕ 一杯冰美式 ¥6 — 提神醒脑，多修一个丝滑动画！">☕ 冰美式 ¥6</button>
+          <button type="button" class="cup-btn active" data-cheer="🧋 一杯音乐特调 ¥18 — 灵感满满，连夜适配更多无损音源！">🧋 音乐特调 ¥18</button>
+          <button type="button" class="cup-btn" data-cheer="🎧 无损发烧友 ¥38 — 最高礼遇，感谢力挺独立开发者！">🎧 无损发烧友 ¥38</button>
+          <button type="button" class="cup-btn" data-cheer="✨ 随心打赏 — 心意无价，你的每一份鼓励都弥足珍贵！">✨ 随心打赏</button>
+        </div>
+        <div class="cup-cheer" id="cupCheer">🧋 一杯音乐特调 ¥18 — 灵感满满，连夜适配更多无损音源！</div>
+
+        <div class="qr-grid">
+          <div class="qr-card wechat">
+            <span class="qr-card-badge">微信扫一扫 · 请喝咖啡</span>
+            <div class="qr-img-box">
+              <img src="images/qr_wechat.png" alt="微信支付赞赏码" />
+            </div>
+            <small>打开微信「扫一扫」直接扫码或保存原图</small>
+            <a href="images/qr_wechat.png" download="SonataMusic_WeChat_Coffee.png" class="qr-dl-link">⬇ 保存微信收款码</a>
+          </div>
+
+          <div class="qr-card alipay">
+            <span class="qr-card-badge">支付宝扫一扫 · 请喝咖啡</span>
+            <div class="qr-img-box">
+              <img src="images/qr_alipay.png" alt="支付宝赞赏码" />
+            </div>
+            <small>打开支付宝「扫一扫」直接扫码或保存原图</small>
+            <a href="images/qr_alipay.png" download="SonataMusic_Alipay_Coffee.png" class="qr-dl-link">⬇ 保存支付宝收款码</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 音乐 · Sonata Music · 闭源免费发布 · 仅托管官网与正式安装包</div>
+      <div class="footer-right" data-suite-links data-current="sonata-music" data-format="short">
+        <span class="muted">同系列</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+    <div class="lb-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-cap" id="lbCap"></div>
+    </div>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="下一张">›</button>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. 顶部实时实况歌词胶囊模拟轮播 */
+      var lyricLines = [
+        '天青色等烟雨 而我在等你',
+        '炊烟袅袅升起 隔江千万里',
+        '墨染锦绣山河 一曲半壶纱',
+        '24-bit/192kHz ALAC 无损直播',
+        'Android 16/17 官方 Live Updates 实况'
+      ];
+      var lIdx = 0;
+      var tickerEl = document.getElementById('heroLiveTicker');
+      setInterval(function () {
+        lIdx = (lIdx + 1) % lyricLines.length;
+        tickerEl.style.opacity = '0.25';
+        setTimeout(function () {
+          tickerEl.textContent = lyricLines[lIdx];
+          tickerEl.style.opacity = '1';
+        }, 180);
+      }, 2800);
+
+      /* 2. 首屏 Web Audio Hi-Fi 泛音和弦试听 */
+      var synthBtn = document.getElementById('synthPlayBtn');
+      var synthStrip = document.getElementById('losslessStrip');
+      var synthStatus = document.getElementById('synthStatus');
+      var audioCtx = null, synthTimer = null, synthOn = false;
+      var chordSeq = [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [174.61, 220.00, 261.63, 329.63], // Fmaj7
+        [196.00, 246.94, 293.66, 392.00]  // G6
+      ];
+      var chordStep = 0;
+
+      function playWarmChord(freqs) {
+        if (!audioCtx) return;
+        var now = audioCtx.currentTime;
+        freqs.forEach(function (f, i) {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.045);
+          osc.stop(now + 1.65);
+        });
+      }
+
+      synthBtn.addEventListener('click', function () {
+        if (synthOn) {
+          synthOn = false;
+          clearInterval(synthTimer);
+          synthBtn.textContent = '▶';
+          synthStrip.classList.remove('playing');
+          synthStatus.textContent = '已暂停试听 · 点击再次感受无损泛音律动';
+          return;
+        }
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          synthOn = true;
+          synthBtn.textContent = '❚❚';
+          synthStrip.classList.add('playing');
+          synthStatus.textContent = '正在实时合成温暖黑胶和弦 · 24-bit 泛音律动';
+          playWarmChord(chordSeq[chordStep % chordSeq.length]);
+          chordStep++;
+          synthTimer = setInterval(function () {
+            if (!synthOn) return;
+            playWarmChord(chordSeq[chordStep % chordSeq.length]);
+            chordStep++;
+          }, 1650);
+        } catch (e) {
+          synthStatus.textContent = '当前浏览器不支持 Web Audio 合成试听';
+        }
+      });
+
+      /* 3. 首屏手机预览切换 */
+      var heroPhoneImg = document.getElementById('heroPhoneImg');
+      var heroCurrentCap = '主页 · iOS 26 液态玻璃';
+      document.getElementById('heroScreenTabs').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-src]');
+        if (!b) return;
+        document.querySelectorAll('#heroScreenTabs .hero-screen-tab').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        heroPhoneImg.style.opacity = '0.35';
+        setTimeout(function () {
+          heroPhoneImg.src = b.getAttribute('data-src');
+          heroCurrentCap = b.getAttribute('data-cap');
+          heroPhoneImg.style.opacity = '1';
+        }, 110);
+      });
+
+      /* 4. 五大音乐源交互切换 */
+      var sourceData = {
+        netease: {
+          badge: '直连官方接口 · 零外部后端',
+          color: '#EC4141',
+          bg: 'rgba(236,65,65,0.12)',
+          title: '网易云音乐 · 选中直接登录账号',
+          desc: '无需自建任何中转服务器。内置官方手机网页直登、实时官方二维码扫码与 Cookie 导入，登录即自动同步个人头像、我喜欢的音乐、每日推荐与全部自建歌单。',
+          bullets: [
+            '支持手机官方网页直登与官方 App 扫码双模式',
+            '实时拉取红心歌单、日推歌曲、在线搜索与双语歌词',
+            '可选自定义 NeteaseCloudMusicApi 服务地址解锁更多音质'
+          ],
+          img: 'images/netease_qr.png'
+        },
+        qq: {
+          badge: '实时检索 · 高清专辑封面',
+          color: '#16A34A',
+          bg: 'rgba(22,163,74,0.12)',
+          title: 'QQ音乐 · 实时搜索与自定义音源',
+          desc: '原生集成 QQ音乐 实时在线曲目检索、高清专辑封面与同步歌词解析，并可一键配置自建 QQMusicApi 或登录 Cookie 串流无损音质。',
+          bullets: [
+            '秒级实时全网曲库检索与高清封面拉取',
+            '自动匹配同步 LRC 歌词，缺词无缝衔接 LRCLIB 开源词库',
+            '支持自建 QQMusicApi 与 Cookie 会话凭证接入'
+          ],
+          img: 'images/source_popover.png'
+        },
+        qishui: {
+          badge: '分享链接直导 · 抖音热歌',
+          color: '#0891B2',
+          bg: 'rgba(6,182,212,0.12)',
+          title: '汽水音乐 · 粘贴链接即刻解析播放',
+          desc: '针对汽水音乐与抖音热歌场景特别优化：除支持自建 API 之外，还内置原生分享口令/链接解析器，粘贴 qishui.douyin.com 链接直接导入并加入播放列表。',
+          bullets: [
+            '直接解析汽水音乐分享链接与口令，自动提取标题、艺人、封面与音频流',
+            '支持自建 qishui-api 服务无缝同步个人热歌流',
+            '与 Apple Music 沉浸式全屏歌词页完美融合'
+          ],
+          img: 'images/playlist_detail.png'
+        },
+        feiniu: {
+          badge: '私有云 NAS 无损母带',
+          color: '#2563EB',
+          bg: 'rgba(37,99,235,0.12)',
+          title: '飞牛音乐 · Subsonic / Navidrome & fnOS WebDAV',
+          desc: '专为飞牛私有云 fnOS 与自建 NAS 音乐发烧友打造，原生支持标准 Subsonic / Navidrome 协议与 fnOS WebDAV 目录直连，在家外也能听 24-bit/192kHz FLAC 母带。',
+          bullets: [
+            '完整兼容 Subsonic / Navidrome 曲库同步、封面向下缓存与无损直传',
+            '支持 fnOS 局域网 IP 或 FN Connect WebDAV 目录扫描',
+            'NAS 曲目缺失 LRC 时自动免费匹配开源 LRCLIB 精准歌词'
+          ],
+          img: 'images/settings.png'
+        },
+        cloud: {
+          badge: 'AList / OpenList / WebDAV / 阿里云盘',
+          color: '#6366F1',
+          bg: 'rgba(99,102,241,0.12)',
+          title: '网盘音乐 · 把任意网盘变成 Apple Music',
+          desc: '全面升级为开放式网盘音乐源：全面支持 AList / OpenList（挂载夸克、百度、115、天翼、OneDrive 等任意网盘）、通用 WebDAV（如坚果云）及阿里云盘 OpenAPI。',
+          bullets: [
+            '直接串流网盘中的 FLAC / ALAC / WAV / M4A / MP3 无损音频',
+            '自动读取同名 .lrc 歌词，缺失时自动联网匹配免费开源词库',
+            '独立音源单选隔离，随时在网盘无损与在线流媒体之间毫秒切换'
+          ],
+          img: 'images/library.png'
+        }
+      };
+
+      var srcBadge = document.getElementById('srcBadge');
+      var srcTitle = document.getElementById('srcTitle');
+      var srcDesc = document.getElementById('srcDesc');
+      var srcBullets = document.getElementById('srcBullets');
+      var srcShotImg = document.getElementById('srcShotImg');
+
+      document.getElementById('sourcePills').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-src-id]');
+        if (!b) return;
+        document.querySelectorAll('#sourcePills .src-pill').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        var d = sourceData[b.getAttribute('data-src-id')];
+        if (!d) return;
+        srcBadge.textContent = d.badge;
+        srcBadge.style.color = d.color;
+        srcBadge.style.background = d.bg;
+        srcTitle.textContent = d.title;
+        srcDesc.textContent = d.desc;
+        srcBullets.innerHTML = d.bullets.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+        srcShotImg.src = d.img;
+      });
+
+      /* 5. 黑胶特性轨道点击切换 */
+      var stageImg = document.getElementById('stagePhoneImg');
+      var stageCap = document.getElementById('stagePhoneCap');
+      document.getElementById('trackList').addEventListener('click', function (e) {
+        var row = e.target.closest('.track-row');
+        if (!row) return;
+        document.querySelectorAll('#trackList .track-row').forEach(function (r) { r.classList.remove('active'); });
+        row.classList.add('active');
+        stageImg.style.opacity = '0.35';
+        setTimeout(function () {
+          stageImg.src = row.getAttribute('data-img');
+          stageCap.textContent = row.getAttribute('data-cap');
+          stageImg.style.opacity = '1';
+        }, 100);
+      });
+
+      /* 6. 实机画廊与灯箱 */
+      var shots = [
+        { src: 'images/home_light.png', title: '主页 · 液态玻璃', tag: 'UI', cat: 'ui' },
+        { src: 'images/source_popover.png', title: '五大音源单选浮层', tag: 'SOURCE', cat: 'sources' },
+        { src: 'images/home_collapsed.png', title: '滚动形变三胶囊', tag: 'GLASS', cat: 'ui' },
+        { src: 'images/playlist_detail.png', title: '封面取色歌单详情', tag: 'UI', cat: 'ui' },
+        { src: 'images/now_playing_cover.png', title: '全屏氛围播控台', tag: 'PLAYER', cat: 'player' },
+        { src: 'images/now_playing_lyrics.png', title: 'LRCLIB 高斯模糊歌词', tag: 'LYRICS', cat: 'player' },
+        { src: 'images/live_updates_pill.png', title: 'Android 17 桌面实况胶囊', tag: 'LIVE', cat: 'player' },
+        { src: 'images/live_updates_shade.png', title: '官方实况进度 + Media3', tag: 'LIVE', cat: 'player' },
+        { src: 'images/netease_qr.png', title: '网易云官方扫码直登', tag: 'NETEASE', cat: 'sources' },
+        { src: 'images/library.png', title: '资料库与本地无损', tag: 'UI', cat: 'ui' },
+        { src: 'images/search.png', title: '跨音源实时搜索', tag: 'SOURCE', cat: 'sources' },
+        { src: 'images/settings.png', title: '音乐源、实况与更新', tag: 'SPEC', cat: 'sources' },
+        { src: 'images/donate_coffee.png', title: '请开发者喝杯咖啡', tag: 'COFFEE', cat: 'ui' }
+      ];
+
+      var filmstrip = document.getElementById('filmstrip');
+      shots.forEach(function (s, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shot-item';
+        btn.setAttribute('data-cat', s.cat);
+        btn.innerHTML =
+          '<div class="shot-shell"><img loading="lazy" src="' + s.src + '" alt="' + s.title + '" /></div>' +
+          '<div class="shot-label"><strong>' + s.title + '</strong><span>' + s.tag + '</span></div>';
+        btn.addEventListener('click', function () { openLb(idx); });
+        filmstrip.appendChild(btn);
+      });
+
+      document.getElementById('galleryFilters').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-filter]');
+        if (!b) return;
+        var f = b.getAttribute('data-filter');
+        document.querySelectorAll('#galleryFilters .filter-pill').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        filmstrip.querySelectorAll('.shot-item').forEach(function (item) {
+          item.classList.toggle('hidden', f !== 'all' && item.getAttribute('data-cat') !== f);
+        });
+        filmstrip.scrollTo({ left: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('stripLeft').addEventListener('click', function () {
+        filmstrip.scrollBy({ left: -500, behavior: 'smooth' });
+      });
+      document.getElementById('stripRight').addEventListener('click', function () {
+        filmstrip.scrollBy({ left: 500, behavior: 'smooth' });
+      });
+
+      /* Lightbox */
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lbImg');
+      var lbCap = document.getElementById('lbCap');
+      var lbIdx = 0;
+
+      function openLb(idx) {
+        lbIdx = (idx + shots.length) % shots.length;
+        lbImg.src = shots[lbIdx].src;
+        lbCap.textContent = shots[lbIdx].title;
+        lightbox.classList.add('open');
+      }
+      function openLbSrc(src, cap) {
+        var i = shots.findIndex(function (x) { return x.src === src; });
+        if (i >= 0) openLb(i);
+        else { lbImg.src = src; lbCap.textContent = cap || ''; lightbox.classList.add('open'); }
+      }
+      function closeLb() { lightbox.classList.remove('open'); }
+
+      document.getElementById('heroPhone').addEventListener('click', function () { openLbSrc(heroPhoneImg.getAttribute('src'), heroCurrentCap); });
+      document.getElementById('stagePhone').addEventListener('click', function () { openLbSrc(stageImg.getAttribute('src'), stageCap.textContent); });
+      document.getElementById('srcShotBox').addEventListener('click', function () { openLbSrc(srcShotImg.getAttribute('src'), srcTitle.textContent); });
+      document.getElementById('lbClose').addEventListener('click', closeLb);
+      document.getElementById('lbPrev').addEventListener('click', function () { openLb(lbIdx - 1); });
+      document.getElementById('lbNext').addEventListener('click', function () { openLb(lbIdx + 1); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') openLb(lbIdx + 1);
+      });
+
+      /* 7. Coffee Tier Cheer Selector */
+      var cupCheer = document.getElementById('cupCheer');
+      document.getElementById('cupTiers').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-cheer]');
+        if (!b) return;
+        document.querySelectorAll('#cupTiers .cup-btn').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        cupCheer.textContent = b.getAttribute('data-cheer');
+      });
+
+      /* 8. 国内多节点测速选优 + update.json 实时同步 */
+      var apkUrl = 'https://github.com/cndichengyu/sonata-music/releases/download/v1.0.0/sonata-music-v1.0.0.apk';
+      var versionName = '1.0.0';
+      var apkSizeStr = '25.0 MB';
+      var mirrors = [
+        { name: '高速线路 1', prefix: 'https://gh-proxy.org/', ping: 'https://gh-proxy.org/' },
+        { name: '高速线路 2', prefix: 'https://gh-proxy.com/', ping: 'https://gh-proxy.com/' },
+        { name: '高速线路 3', prefix: 'https://gh.ddlc.top/',  ping: 'https://gh.ddlc.top/' },
+        { name: '高速线路 4', prefix: 'https://git.yylx.win/', ping: 'https://git.yylx.win/' },
+        { name: '香港加速线', prefix: 'https://hk.gh-proxy.org/', ping: 'https://hk.gh-proxy.org/' },
+        { name: 'GitHub 官方直链', prefix: '', ping: null }
+      ];
+
+      var mirrorBox = document.getElementById('mirrorBox');
+      var mirrorToggle = document.getElementById('mirrorToggle');
+      var mirrorItems = document.getElementById('mirrorItems');
+      var mirrorBtnLabel = document.getElementById('mirrorBtnLabel');
+      var mirrorStatus = document.getElementById('mirrorStatus');
+      var primaryLinks = Array.prototype.slice.call(document.querySelectorAll('.js-dl-primary'));
+      var bestMs = Infinity;
+
+      mirrorToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = mirrorBox.classList.toggle('open');
+        mirrorToggle.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', function (e) {
+        if (!mirrorBox.contains(e.target)) {
+          mirrorBox.classList.remove('open');
+          mirrorToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      function pickMirror(idx, msStr) {
+        var m = mirrors[idx];
+        var url = m.prefix ? m.prefix + apkUrl : apkUrl;
+        primaryLinks.forEach(function (a) { a.href = url; });
+        mirrorBtnLabel.textContent = m.name;
+        document.getElementById('bottomDlText').textContent = '使用「' + m.name + '」下载 v' + versionName;
+        if (msStr) {
+          mirrorStatus.textContent = '已自动优选 ' + m.name + '（' + msStr + '） · ' + apkSizeStr + ' · Android 8.0–17 · 闭源免费无广告';
+        }
+        mirrorItems.querySelectorAll('.mirror-item').forEach(function (el, i) {
+          el.classList.toggle('active', i === idx);
+        });
+      }
+
+      function renderMirrors() {
+        mirrorItems.innerHTML = '';
+        mirrors.forEach(function (m, idx) {
+          var a = document.createElement('a');
+          a.className = 'mirror-item' + (idx === 0 ? ' active' : '');
+          a.href = m.prefix ? m.prefix + apkUrl : apkUrl;
+          a.setAttribute('role', 'menuitem');
+          a.innerHTML = '<span>' + m.name + '</span><em id="ms-' + idx + '">' + (m.ping ? '测速中' : '海外直连') + '</em>';
+          a.addEventListener('click', function () {
+            pickMirror(idx, document.getElementById('ms-' + idx).textContent);
+            mirrorBox.classList.remove('open');
+          });
+          mirrorItems.appendChild(a);
+        });
+      }
+
+      function probeMirrors() {
+        bestMs = Infinity;
+        mirrors.forEach(function (m, idx) {
+          if (!m.ping) return;
+          var t0 = performance.now();
+          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
+          fetch(m.ping + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .then(function () {
+              clearTimeout(tm);
+              var ms = Math.max(12, Math.round(performance.now() - t0));
+              var el = document.getElementById('ms-' + idx);
+              if (el) el.textContent = ms + 'ms';
+              if (ms < bestMs) {
+                bestMs = ms;
+                pickMirror(idx, ms + 'ms');
+              }
+            })
+            .catch(function () {
+              clearTimeout(tm);
+              var el = document.getElementById('ms-' + idx);
+              if (el) el.textContent = '较慢';
+            });
+        });
+      }
+
+      fetch('update.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.versionName) {
+            versionName = d.versionName;
+            if (d.apkUrl) apkUrl = d.apkUrl;
+            if (d.apkSize) apkSizeStr = (d.apkSize / (1024 * 1024)).toFixed(1) + ' MB';
+            document.getElementById('navVer').textContent = 'v' + versionName;
+            document.getElementById('heroDlText').textContent = '免费高速下载 v' + versionName;
+            document.getElementById('relVer').textContent = 'v' + versionName;
+            document.getElementById('relDate').textContent = '正式版 · ' + (d.publishedAt || '');
+            document.getElementById('relSize').textContent = apkSizeStr;
+            document.getElementById('mirrorHead').textContent = '国内加速线路自动测速 · ' + apkSizeStr;
+            if (d.releaseUrl) document.getElementById('releasesLink').href = d.releaseUrl;
+            if (Array.isArray(d.notes) && d.notes.length) {
+              var ul = document.getElementById('releaseNotes');
+              ul.innerHTML = '';
+              d.notes.forEach(function (n) {
+                var li = document.createElement('li');
+                li.textContent = n;
+                ul.appendChild(li);
+              });
+            }
+          }
+        })
+        .catch(function () {})
+        .finally(function () {
+          renderMirrors();
+          pickMirror(0);
+          probeMirrors();
+        });
+    })();
+  </script>
+  <script defer src="https://cndichengyu.github.io/apple-suite/suite.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <defs>
+    <linearGradient id="appleMusicGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF5E7E"/>
+      <stop offset="48%" stop-color="#FA233B"/>
+      <stop offset="100%" stop-color="#D70F30"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="30%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" rx="24" fill="url(#appleMusicGrad)"/>
+  <rect x="0" y="0" width="108" height="108" rx="24" fill="url(#topGlow)"/>
+  <path fill="#FFFFFF" d="M71.5,27.2 L44.2,32.5 C42.4,32.9 41.2,34.4 41.2,36.2 L41.2,65.2 C39.8,64.4 38.1,64.0 36.2,64.2 C31.8,64.6 28.5,67.9 28.9,71.6 C29.3,75.3 33.2,78.0 37.6,77.6 C41.9,77.1 45.2,73.9 45.2,70.2 L45.2,44.4 L69.8,39.5 L69.8,59.7 C68.4,58.9 66.7,58.5 64.8,58.7 C60.4,59.1 57.1,62.4 57.5,66.1 C57.9,69.8 61.8,72.5 66.2,72.1 C70.5,71.6 73.8,68.4 73.8,64.7 L73.8,30.2 C73.8,28.2 73.1,26.9 71.5,27.2 Z"/>
+</svg>
