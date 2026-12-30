@@ -1,20 +1,20 @@
 {
-  "versionCode": 5,
-  "versionName": "1.0.4",
-  "publishedAt": "2026-12-25",
-  "apkSize": 26279598,
-  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
-  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.4",
+  "versionCode": 6,
+  "versionName": "1.0.5",
+  "publishedAt": "2026-12-30",
+  "apkSize": 26312366,
+  "apkUrl": "https://github.com/cndichengyu/sonata-music/releases/download/v1.0.5/sonata-music-v1.0.5.apk",
+  "releaseUrl": "https://github.com/cndichengyu/sonata-music/releases/tag/v1.0.5",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk",
-    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.4/sonata-music-v1.0.4.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.5/sonata-music-v1.0.5.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.5/sonata-music-v1.0.5.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.5/sonata-music-v1.0.5.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.5/sonata-music-v1.0.5.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/sonata-music/releases/download/v1.0.5/sonata-music-v1.0.5.apk"
   ],
   "notes": [
-    "新增汽水音乐官方直连登录（和网易云、QQ音乐一样免自建后端）：支持抖音 / 汽水音乐 App 官方扫码登录（支持一键保存二维码到相册）、网页直登与 Cookie / sessionid 导入",
-    "接入汽水音乐个人歌单与收藏歌单同步、官方实时发现推荐流（无需登录也能一键同步精选歌单）、公开关键词实时搜歌，以及官方音频流与同步歌词解析",
-    "升级汽水分享链接直导引擎：除单曲外现支持粘贴汽水歌单分享链接直接导入整张歌单，并自动适配封面取色引擎；优化音源配置页返回手势体验"
+    "新增酷狗音乐音源（免自建后端）：在音源浮层选中「酷狗音乐」即可登录，支持酷狗 App 官方扫码（可保存二维码到相册单机扫码）、酷狗官网网页登录与 token 导入",
+    "登录后同步「我喜欢」、自建与收藏歌单、每日推荐；未登录也能一键同步 TOP500、飙升榜、新歌榜等官方排行榜",
+    "官方签名搜索与播放直链：会员按 FLAC / 320K / 128K 自动择优，未登录的付费歌曲自动 60 秒试听；接入酷狗官方同步歌词与封面自动取色"
   ]
 }
